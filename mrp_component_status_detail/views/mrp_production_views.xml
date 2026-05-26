@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_production_form_inherit_status_detail" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.status.detail</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_uom']" position="after">
+                <field name="custom_detail_code" invisible="1"/>
+                
+                <field name="custom_detail_status" 
+                       widget="badge" 
+                       decoration-success="custom_detail_code == 'ready'"
+                       decoration-primary="custom_detail_code == 'otw'"
+                       decoration-warning="custom_detail_code in ('to_assign', 'need_spb')"
+                       decoration-info="custom_detail_code == 'pr'"
+                       decoration-danger="custom_detail_code == 'oos'"
+                       optional="show" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
